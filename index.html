@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WATAFA*DLC — минималистичный модификационный клиент для Brick Rigs." />
+  <title>WATAFA*DLC — Brick Rigs</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-soft: #101012;
+      --panel: rgba(23, 23, 25, .72);
+      --panel-solid: #171719;
+      --card: rgba(20, 20, 22, .82);
+      --orange: #ff7f49;
+      --orange-light: #ff9a70;
+      --orange-dark: #b94d22;
+      --text: #f7f7f8;
+      --muted: #8c8c94;
+      --border: rgba(255, 255, 255, .08);
+      --green: #58d68d;
+      --yellow: #f6c453;
+      --red: #ff5757;
+      --shadow: 0 24px 80px rgba(0,0,0,.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255,127,73,.17), transparent 27rem),
+        radial-gradient(circle at 85% 28%, rgba(255,127,73,.07), transparent 30rem),
+        linear-gradient(180deg, #0b0b0d 0%, #08080a 55%, #0c0c0e 100%);
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000 10%, transparent 90%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.022));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.055), var(--shadow);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+    }
+
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 28px));
+      z-index: 50;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: .7px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      box-shadow: 0 0 30px rgba(255,127,73,.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #b8b8bf;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-buy {
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #111;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff9b70, #ff7f49);
+      box-shadow: 0 10px 28px rgba(255,127,73,.2);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 0 80px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,127,73,.22);
+      border-radius: 999px;
+      background: rgba(255,127,73,.07);
+      color: #ffae89;
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px var(--green);
+    }
+
+    h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(54px, 7vw, 96px);
+      line-height: .94;
+      letter-spacing: -5px;
+    }
+
+    .accent-text {
+      display: block;
+      background: linear-gradient(110deg, #fff 2%, #ffb190 50%, #ff7f49 96%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #a6a6ae;
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      border: 0;
+      cursor: pointer;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      transition: .22s ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      color: #111;
+      box-shadow: 0 14px 35px rgba(255,127,73,.2);
+    }
+
+    .button.secondary {
+      color: white;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--border);
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .mini-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 38px;
+      color: #777780;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stats b {
+      color: white;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 17px;
+    }
+
+    .menu-window {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 18px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,127,73,.5), rgba(255,255,255,.06), rgba(255,127,73,.15));
+      box-shadow: 0 35px 120px rgba(0,0,0,.6), 0 0 80px rgba(255,127,73,.11);
+      transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+    }
+
+    .menu-inner {
+      overflow: hidden;
+      min-height: 520px;
+      border-radius: 17px;
+      background: #141416;
+    }
+
+    .menu-top {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      background: #171719;
+      border-bottom: 1px solid rgba(255,255,255,.055);
+    }
+
+    .menu-top strong { letter-spacing: .5px; }
+    .menu-top span { color: var(--orange); }
+    .menu-version { margin-left: auto; color: #62626a; font-size: 12px; }
+
+    .menu-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #171719;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .menu-tab {
+      position: relative;
+      padding: 15px 8px;
+      color: #6e6e77;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .8px;
+    }
+
+    .menu-tab.active {
+      color: white;
+    }
+
+    .menu-tab.active::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      border-radius: 6px;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      background: var(--orange);
+      box-shadow: 0 0 16px rgba(255,127,73,.65);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .65; transform: scaleX(.86); }
+    }
+
+    .menu-content {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .demo-card {
+      background: #171719;
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 9px;
+      padding: 14px;
+    }
+
+    .demo-card h4 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #dedee2;
+    }
+
+    .control {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 31px;
+      color: #91919a;
+      font-size: 12px;
+    }
+
+    .toggle {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2a2a2f;
+      position: relative;
+    }
+
+    .toggle.on { background: rgba(255,127,73,.32); }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      top: 2px;
+      left: 2px;
+      border-radius: 50%;
+      background: #676770;
+      transition: .2s;
+    }
+    .toggle.on::after {
+      left: 18px;
+      background: var(--orange);
+      box-shadow: 0 0 10px rgba(255,127,73,.45);
+    }
+
+    .slider {
+      height: 4px;
+      border-radius: 8px;
+      background: #2a2a2f;
+      margin: 8px 0 2px;
+      overflow: hidden;
+    }
+    .slider::before {
+      content: "";
+      display: block;
+      width: 68%;
+      height: 100%;
+      background: var(--orange);
+    }
+
+    section { padding: 110px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .kicker {
+      color: var(--orange);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 12px 0 14px;
+      font-size: clamp(38px, 5vw, 62px);
+      letter-spacing: -2.7px;
+      line-height: 1.02;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feature-shell {
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    .feature-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(0,0,0,.18);
+      overflow-x: auto;
+    }
+
+    .feature-tab {
+      flex: 1;
+      min-width: 125px;
+      border: 0;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: transparent;
+      color: #787881;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .feature-tab.active {
+      color: #111;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+    }
+
+    .feature-panel {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+    }
+
+    .feature-panel.active { display: grid; }
+
+    .feature-card {
+      min-height: 205px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(16,16,18,.62);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--orange);
+      background: rgba(255,127,73,.09);
+      border: 1px solid rgba(255,127,73,.16);
+      margin-bottom: 18px;
+      font-size: 18px;
+    }
+
+    .feature-card h3 { margin: 0 0 12px; font-size: 18px; }
+
+    .feature-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #8d8d96;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .feature-card li::marker { color: var(--orange); }
+
+    .status-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #777780;
+      font-size: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .price-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border-color: rgba(255,127,73,.48);
+      transform: translateY(-8px);
+    }
+
+    .price-card.featured::before {
+      content: "";
+      position: absolute;
+      inset: -40% 15% auto;
+      height: 190px;
+      background: radial-gradient(circle, rgba(255,127,73,.18), transparent 65%);
+    }
+
+    .price-badge {
+      display: inline-block;
+      color: #ffb391;
+      background: rgba(255,127,73,.08);
+      border: 1px solid rgba(255,127,73,.16);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    .price-card h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .price {
+      margin: 16px 0 5px;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .price small {
+      color: #72727a;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .price-card p {
+      color: #81818a;
+      min-height: 48px;
+      line-height: 1.6;
+    }
+
+    .price-card .button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(20,20,22,.66);
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      padding: 20px 22px;
+      cursor: pointer;
+      font-weight: 650;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--orange); font-size: 22px; }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 0;
+      padding: 0 22px 22px;
+      color: #85858e;
+      line-height: 1.7;
+    }
+
+    .disclaimer {
+      margin-top: 40px;
+      border: 1px solid rgba(255,87,87,.22);
+      border-radius: 18px;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(255,87,87,.08), rgba(255,87,87,.025)),
+        rgba(20,20,22,.74);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .danger-icon {
+      min-width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(255,87,87,.12);
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .disclaimer h3 { margin: 0 0 8px; color: #ff8a8a; }
+    .disclaimer p { margin: 0; color: #a58f92; line-height: 1.65; font-size: 14px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: #696970;
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+
+    .ambient-glow {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(72px);
+      background: rgba(255,127,73,.12);
+      transform: translate(-50%, -50%);
+      transition: left .12s linear, top .12s linear;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      transition: transform .2s ease-out;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      z-index: -2;
+      filter: blur(64px);
+      background: rgba(255,127,73,.19);
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+
+    .core-logo {
+      position: relative;
+      width: 238px;
+      height: 238px;
+      border-radius: 56px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018)), rgba(18,18,20,.76);
+      border: 1px solid rgba(255,127,73,.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 34px 110px rgba(0,0,0,.58), 0 0 82px rgba(255,127,73,.15);
+      backdrop-filter: blur(28px) saturate(145%);
+      animation: logoFloat 5s ease-in-out infinite;
+    }
+
+    .core-glow {
+      position: absolute;
+      inset: 18px;
+      border-radius: 43px;
+      border: 1px solid rgba(255,127,73,.17);
+      box-shadow: inset 0 0 46px rgba(255,127,73,.07);
+      animation: innerPulse 2.8s ease-in-out infinite;
+    }
+
+    .core-letter {
+      font-size: 110px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -11px;
+      padding-right: 11px;
+      background: linear-gradient(145deg, #fff, #ffb08d 54%, #ff7f49);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 35px rgba(255,127,73,.24));
+    }
+
+    .core-caption {
+      position: absolute;
+      bottom: 29px;
+      color: #c9c9cf;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+    }
+
+    .core-caption span { color: var(--orange); }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.065);
+      pointer-events: none;
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 50%;
+      left: -4px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 18px rgba(255,127,73,.85);
+    }
+
+    .orbit-a { width: 342px; height: 342px; animation: spin 10s linear infinite; }
+    .orbit-b { width: 452px; height: 452px; animation: spinReverse 16s linear infinite; }
+    .orbit-c { width: 558px; height: 558px; border-style: dashed; opacity: .5; animation: spin 27s linear infinite; }
+
+    .floating-chip {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: #bdbdc4;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: rgba(20,20,22,.67);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 15px 48px rgba(0,0,0,.34);
+      backdrop-filter: blur(18px);
+      animation: chipFloat 4.8s ease-in-out infinite;
+    }
+
+    .floating-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .floating-chip .green { background: var(--green); }
+    .floating-chip .orange { background: var(--orange); }
+    .floating-chip .yellow { background: var(--yellow); }
+
+    .chip-1 { top: 18%; left: 1%; animation-delay: -.6s; }
+    .chip-2 { right: 0; top: 39%; animation-delay: -2.1s; }
+    .chip-3 { bottom: 18%; left: 9%; animation-delay: -3.2s; }
+
+    .particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 18px rgba(255,127,73,.8);
+      opacity: .55;
+      animation: particleDrift 7s ease-in-out infinite;
+    }
+
+    .p1 { left: 18%; top: 9%; animation-delay: -1s; }
+    .p2 { right: 12%; top: 17%; animation-delay: -3s; }
+    .p3 { right: 8%; bottom: 17%; animation-delay: -5s; }
+    .p4 { left: 1%; bottom: 28%; animation-delay: -2s; }
+    .p5 { left: 39%; bottom: 5%; animation-delay: -4s; }
+
+    .price-card,
+    .feature-card,
+    details,
+    nav,
+    .feature-icon,
+    .feature-tab {
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease, color .28s ease;
+    }
+
+    .price-card { transform-style: preserve-3d; }
+
+    .price-card:hover {
+      transform: translateY(-12px) scale(1.015);
+      border-color: rgba(255,127,73,.3);
+      box-shadow: 0 32px 95px rgba(0,0,0,.56), 0 0 55px rgba(255,127,73,.09);
+    }
+
+    .price-card.featured:hover { transform: translateY(-18px) scale(1.025); }
+
+    .price-card .button {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card .button::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -65%;
+      width: 50%;
+      transform: skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+      transition: left .58s ease;
+    }
+
+    .price-card .button:hover::before { left: 125%; }
+
+
+    .price-card .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .price-card .button::after {
+      content: "↗";
+      position: static;
+      opacity: 0;
+      transform: translate(-5px, 3px);
+      transition: opacity .22s ease, transform .22s ease;
+      background: none;
+      color: currentColor;
+      font-weight: 900;
+    }
+
+    .price-card .button:hover::after {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .price-card .button:hover {
+      box-shadow: 0 12px 30px rgba(255,127,73,.22);
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -80px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255,127,73,.06);
+      transition: transform .38s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,127,73,.22);
+      background: rgba(20,20,22,.9);
+    }
+
+    .feature-card:hover::before { transform: scale(1.75); }
+    .feature-card:hover .feature-icon { transform: rotate(-7deg) scale(1.1); box-shadow: 0 0 25px rgba(255,127,73,.13); }
+    .feature-tab:hover { color: white; transform: translateY(-2px); }
+
+    details:hover {
+      transform: translateX(5px);
+      border-color: rgba(255,127,73,.18);
+      background: rgba(24,24,26,.82);
+    }
+
+    nav.scrolled {
+      background: rgba(16,16,18,.9);
+      border-color: rgba(255,127,73,.13);
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .disclaimer { animation: disclaimerGlow 4s ease-in-out infinite; }
+
+    @keyframes logoFloat {
+      0%,100% { transform: translateY(0) rotateX(0) rotateY(0); }
+      50% { transform: translateY(-14px) rotateX(3deg) rotateY(-3deg); }
+    }
+
+    @keyframes chipFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes particleDrift {
+      0%,100% { transform: translate(0,0) scale(1); opacity: .34; }
+      50% { transform: translate(22px,-30px) scale(1.8); opacity: .95; }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    @keyframes breathe {
+      0%,100% { transform: scale(.92); opacity: .65; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes innerPulse {
+      0%,100% { opacity: .5; transform: scale(.96); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes disclaimerGlow {
+      0%,100% { box-shadow: 0 0 0 rgba(255,87,87,0); }
+      50% { box-shadow: 0 0 38px rgba(255,87,87,.07); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 45px; }
+      .hero-visual { min-height: 560px; }
+      .menu-window { transform: none; margin: 0 auto; }
+      .feature-panel { grid-template-columns: 1fr 1fr; }
+      .price-card.featured { transform: none; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 24px, 1180px); }
+      nav { top: 10px; }
+      h1 { letter-spacing: -3px; }
+      .hero { padding-top: 120px; }
+      .feature-panel { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 470px; transform: scale(.84); margin: -25px 0; }
+      .menu-inner { min-height: auto; }
+      .disclaimer { flex-direction: column; }
+      section { padding: 82px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" id="ambientGlow"></div>
+  <nav class="glass">
+    <a href="#top" class="brand">
+      <span class="brand-mark">W</span>
+      <span>WATAFA<span style="color:#ff7f49">*</span>DLC</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features" data-i18n="navFeatures">Функции</a>
+      <a href="#prices" data-i18n="navBuy">Купить</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="langSwitch" class="button secondary" style="padding:10px 12px;font-size:12px">RU / EN</button>
+      <a class="nav-buy" href="#prices" data-i18n="buyForever">Купить навсегда</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Готовый клиент для Brick Rigs</div>
+          <h1>
+            WATAFA<span style="color:#ff7f49">*</span>DLC
+            <span class="accent-text">BRICK RIGS</span>
+          </h1>
+          <p>
+            Готовый Windows-клиент в формате .exe для Brick Rigs. После покупки вы получаете
+            готовый рабочий .exe-файл, инструкцию по запуску и все заявленные функции.
+            Меню открывается клавишей F10.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#prices">Купить навсегда</a>
+            <a class="button secondary" href="#features">Посмотреть функции</a>
+          </div>
+          <div class="mini-stats">
+            <div><b>1</b>покупка навсегда</div>
+            <div><b>F10</b>открытие интерфейса</div>
+            <div><b>.EXE</b>готовая сборка</div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit orbit-c"></div>
+
+          <div class="core-logo">
+            <div class="core-glow"></div>
+            <div class="core-letter">W</div>
+            <div class="core-caption">WATAFA<span>*</span>DLC</div>
+          </div>
+
+          <div class="floating-chip chip-1"><i class="green"></i>VISUAL MODULE</div>
+          <div class="floating-chip chip-2"><i class="orange"></i>BRICK RIGS</div>
+          <div class="floating-chip chip-3"><i class="yellow"></i>ACTIVE BUILD</div>
+
+          <span class="particle p1"></span>
+          <span class="particle p2"></span>
+          <span class="particle p3"></span>
+          <span class="particle p4"></span>
+          <span class="particle p5"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Возможности</div>
+          <h2>Полный набор функций в одной сборке</h2>
+          <p>Все функции уже включены в готовый .exe-файл.</p>
+        </div>
+
+        <div class="feature-shell glass reveal">
+          <div class="feature-tabs">
+            <button class="feature-tab active" data-tab="visual">VISUAL</button>
+            <button class="feature-tab" data-tab="main">MAIN</button>
+            <button class="feature-tab" data-tab="aim">AIM</button>
+            <button class="feature-tab" data-tab="utility">UTILITY</button>
+          </div>
+
+          <div class="feature-panel active" id="visual">
+            <article class="feature-card"><div class="feature-icon">◉</div><h3>ESP объектов</h3><ul>
+              <li>Игроки, зомби и транспорт</li><li>Скелет, head dot и snaplines</li><li>Полные, угловые и заполненные боксы</li><li>Дистанция, команда и тип объекта</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">⌗</div><h3>Информация</h3><ul>
+              <li>Полоска и числовое здоровье</li><li>Фон текста и ближайшая цель</li><li>Off-screen стрелки</li><li>Team colors и фильтр союзников</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">◎</div><h3>Радар и окружение</h3><ul>
+              <li>Настраиваемая дальность ESP</li><li>2D-радар и предупреждение о противнике</li><li>Настоящий цвет неба</li><li>Отдельный горизонт и время суток</li>
+            </ul></article>
+          </div>
+
+          <div class="feature-panel" id="main">
+            <article class="feature-card"><div class="feature-icon">⌁</div><h3>Оружие</h3><ul>
+              <li>No Recoil, No Spread, No Camera Shake</li><li>Rapid Fire и большой магазин</li><li>Повышенный урон</li><li>Сброс модификаций оружия</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">➤</div><h3>Rocket Pack</h3><ul>
+              <li>Rocket Power</li><li>Safe Muzzle и Flat Trajectory</li><li>Safe Rapid RPG</li><li>Rocket Storm x3</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">↺</div><h3>Стабильность</h3><ul>
+              <li>Быстрое включение модулей</li><li>Возврат стандартных параметров</li><li>Безопасное отключение функций</li><li>Готовые значения по умолчанию</li>
+            </ul></article>
+          </div>
+
+          <div class="feature-panel" id="aim">
+            <article class="feature-card"><div class="feature-icon">✦</div><h3>Обычный Aim</h3><ul>
+              <li>Активация на ПКМ</li><li>Цели: игроки и зомби</li><li>Игнорирование союзников</li><li>Дальность, плавность и радиус</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">◇</div><h3>Magic Bullets</h3><ul>
+              <li>Наведение без движения камеры</li><li>Работа по выбранным типам целей</li><li>Ограничение по дистанции</li><li>Совместимость с FOV-настройками</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">⊙</div><h3>Отображение Aim</h3><ul>
+              <li>FOV-круг</li><li>Точки доступных целей</li><li>Настраиваемая плавность</li><li>Быстрая смена параметров</li>
+            </ul></article>
+          </div>
+
+          <div class="feature-panel" id="utility">
+            <article class="feature-card"><div class="feature-icon">⚡</div><h3>Передвижение</h3><ul>
+              <li>Стабильный Sprint Boost и Auto-Sprint</li><li>Локальная скорость до 5000</li><li>Bunnyhop и Jump Boost</li><li>Дополнительные прыжки</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">◫</div><h3>Свобода действий</h3><ul>
+              <li>Freecam</li><li>Allow Weapons</li><li>Spawn Anywhere</li><li>Infinite Ammo и Safe Unload</li>
+            </ul></article>
+            <article class="feature-card"><div class="feature-icon">⚙</div><h3>Служебное</h3><ul>
+              <li>F6 — Ultra dump</li><li>F7 — Mega dump, F8 — RPG dump</li><li>F9 — Quick dump, F10 — меню</li><li>END — выгрузка клиента</li>
+            </ul></article>
+          </div>
+
+          <div class="status-row">
+            <span class="status-pill"><i style="background:var(--green)"></i> Готово</span>
+            <span class="status-pill"><i style="background:var(--yellow)"></i> Ожидание</span>
+            <span class="status-pill"><i style="background:var(--red)"></i> Важное действие</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">Покупка</div>
+          <h2>Одна покупка. Готовый .exe навсегда.</h2>
+          <p>После оплаты вы получаете готовый рабочий .exe-файл для Brick Rigs и инструкцию по запуску.</p>
+        </div>
+
+        <div class="pricing-grid" style="grid-template-columns:minmax(280px,520px);justify-content:center">
+          <article class="price-card glass featured reveal">
+            <span class="price-badge">Полная версия</span>
+            <h3>Доступ навсегда</h3>
+            <div class="price">499₽ <small>/ один раз</small></div>
+            <p>Готовый .exe-клиент для Brick Rigs со всеми функциями и инструкцией по запуску.</p>
+            <a class="button primary" href="https://funpay.com/lots/offer?id=73435183" target="_blank" rel="noopener">Купить навсегда на FunPay</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker">FAQ</div>
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary>Что я получу после покупки?</summary>
+            <p>После покупки вы получите готовый .exe-файл и инструкцию. Скачайте файл и запустите его по инструкции.</p>
+          </details>
+          <details>
+            <summary>Какая клавиша открывает меню?</summary>
+            <p>По умолчанию интерфейс открывается клавишей F10. Служебные горячие клавиши указываются в инструкции к конкретной версии.</p>
+          </details>
+          <details>
+            <summary>Что делать после обновления Brick Rigs?</summary>
+            <p>Не запускайте старую сборку до подтверждения совместимости. Используйте только актуальную версию, указанную продавцом.</p>
+          </details>
+          <details>
+            <summary>Можно ли вернуть деньги?</summary>
+            <p>Условия возврата зависят от правил площадки и факта получения цифрового товара. Точные условия указываются в карточке товара на FunPay.</p>
+          </details>
+          <details>
+            <summary>Есть ли гарантия отсутствия блокировки?</summary>
+            <p>Нет. Использование стороннего программного обеспечения всегда может нарушать правила игры и привести к ограничениям аккаунта или доступа к серверам.</p>
+          </details>
+        </div>
+
+        <div class="disclaimer reveal">
+          <div class="danger-icon">!</div>
+          <div>
+            <h3>Важное уведомление</h3>
+            <p>
+              WATAFA*DLC не является официальным продуктом Brick Rigs, Fluppisoft,
+              издателей игры или Steam. Все товарные знаки принадлежат их владельцам.
+              Сайт не утверждает наличие какой-либо связи, партнёрства или одобрения
+              со стороны разработчиков Brick Rigs. Использование стороннего ПО может
+              противоречить правилам игры и осуществляется пользователем на свой риск.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 WATAFA*DLC. Все права защищены.</span>
+      <span>Неофициальный проект для Brick Rigs</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.feature-tab');
+    const panels = document.querySelectorAll('.feature-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(item => item.classList.remove('active'));
+        panels.forEach(panel => panel.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const glow = document.getElementById('ambientGlow');
+    window.addEventListener('pointermove', event => {
+      glow.style.left = event.clientX + 'px';
+      glow.style.top = event.clientY + 'px';
+    });
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 32);
+    }, { passive: true });
+
+    const heroVisual = document.querySelector('.hero-visual');
+    if (heroVisual) {
+      heroVisual.addEventListener('pointermove', event => {
+        const rect = heroVisual.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        heroVisual.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${y * -7}deg)`;
+      });
+      heroVisual.addEventListener('pointerleave', () => {
+        heroVisual.style.transform = '';
+      });
+    }
+
+    const translations = {
+      ru: {
+        title: 'WATAFA*DLC — Brick Rigs',
+        description: 'WATAFA*DLC — готовый .exe-клиент для Brick Rigs.',
+        nav: ['Функции', 'Купить', 'FAQ'],
+        buyForever: 'Купить навсегда',
+        eyebrow: 'Готовый клиент для Brick Rigs',
+        heroText: 'Готовый Windows-клиент в формате .exe для Brick Rigs. После покупки вы получаете готовый рабочий .exe-файл, инструкцию по запуску и все заявленные функции. Меню открывается клавишей F10.',
+        heroButtons: ['Купить навсегда', 'Посмотреть функции'],
+        stats: ['покупка навсегда', 'открытие интерфейса', 'готовая сборка'],
+        featuresHead: ['Возможности', 'Полный набор функций в одной сборке', 'Все функции уже включены в готовый .exe-файл.'],
+        cardTitles: ['ESP объектов','Информация','Радар и окружение','Оружие','Rocket Pack','Стабильность','Обычный Aim','Magic Bullets','Отображение Aim','Передвижение','Свобода действий','Служебное'],
+        cardItems: [
+          ['Игроки, зомби и транспорт','Скелет, head dot и snaplines','Полные, угловые и заполненные боксы','Дистанция, команда и тип объекта'],
+          ['Полоска и числовое здоровье','Фон текста и ближайшая цель','Off-screen стрелки','Team colors и фильтр союзников'],
+          ['Настраиваемая дальность ESP','2D-радар и предупреждение о противнике','Настоящий цвет неба','Отдельный горизонт и время суток'],
+          ['No Recoil, No Spread, No Camera Shake','Rapid Fire и большой магазин','Повышенный урон','Сброс модификаций оружия'],
+          ['Rocket Power','Safe Muzzle и Flat Trajectory','Safe Rapid RPG','Rocket Storm x3'],
+          ['Быстрое включение модулей','Возврат стандартных параметров','Безопасное отключение функций','Готовые значения по умолчанию'],
+          ['Активация на ПКМ','Цели: игроки и зомби','Игнорирование союзников','Дальность, плавность и радиус'],
+          ['Наведение без движения камеры','Работа по выбранным типам целей','Ограничение по дистанции','Совместимость с FOV-настройками'],
+          ['FOV-круг','Точки доступных целей','Настраиваемая плавность','Быстрая смена параметров'],
+          ['Стабильный Sprint Boost и Auto-Sprint','Локальная скорость до 5000','Bunnyhop и Jump Boost','Дополнительные прыжки'],
+          ['Freecam','Allow Weapons','Spawn Anywhere','Infinite Ammo и Safe Unload'],
+          ['F6 — Ultra dump','F7 — Mega dump, F8 — RPG dump','F9 — Quick dump, F10 — меню','END — выгрузка клиента']
+        ],
+        statuses: ['Готово','Ожидание','Важное действие'],
+        priceHead: ['Покупка','Одна покупка. Готовый .exe навсегда.','После оплаты вы получаете готовый рабочий .exe-файл для Brick Rigs и инструкцию по запуску.'],
+        priceCard: ['Полная версия','Доступ навсегда','/ один раз','Готовый .exe-клиент для Brick Rigs со всеми функциями и инструкцией по запуску.','Купить навсегда на FunPay'],
+        faqHead: 'Частые вопросы',
+        faqQ: ['Что я получу после покупки?','Какая клавиша открывает меню?','Что делать после обновления Brick Rigs?','Можно ли вернуть деньги?','Есть ли гарантия отсутствия блокировки?'],
+        faqA: [
+          'После покупки вы получите готовый .exe-файл и инструкцию. Скачайте файл и запустите его по инструкции.',
+          'По умолчанию интерфейс открывается клавишей F10. Служебные горячие клавиши указываются в инструкции к конкретной версии.',
+          'Не запускайте старую сборку до подтверждения совместимости. Используйте только актуальную версию, указанную продавцом.',
+          'Условия возврата зависят от правил площадки и факта получения цифрового товара. Точные условия указываются в карточке товара на FunPay.',
+          'Нет. Использование стороннего программного обеспечения всегда может нарушать правила игры и привести к ограничениям аккаунта или доступа к серверам.'
+        ],
+        disclaimerTitle: 'Важное уведомление',
+        disclaimerText: 'WATAFA*DLC не является официальным продуктом Brick Rigs, Fluppisoft, издателей игры или Steam. Все товарные знаки принадлежат их владельцам. Сайт не утверждает наличие какой-либо связи, партнёрства или одобрения со стороны разработчиков Brick Rigs. Использование стороннего ПО может противоречить правилам игры и осуществляется пользователем на свой риск.',
+        footer: ['© 2026 WATAFA*DLC. Все права защищены.','Неофициальный проект для Brick Rigs']
+      },
+      en: {
+        title: 'WATAFA*DLC — Brick Rigs',
+        description: 'WATAFA*DLC — a ready-to-use .exe client for Brick Rigs.',
+        nav: ['Features', 'Buy', 'FAQ'],
+        buyForever: 'Buy lifetime',
+        eyebrow: 'Ready-to-use client for Brick Rigs',
+        heroText: 'A ready-to-use Windows .exe client for Brick Rigs. After purchase, you receive the working file, a launch guide, and every listed feature. Press F10 to open the menu.',
+        heroButtons: ['Buy lifetime', 'View features'],
+        stats: ['lifetime purchase', 'opens the interface', 'ready build'],
+        featuresHead: ['Features', 'The complete feature set in one build', 'Every feature is already included in the ready-to-use .exe file.'],
+        cardTitles: ['Object ESP','Information','Radar & environment','Weapons','Rocket Pack','Stability','Standard Aim','Magic Bullets','Aim visuals','Movement','Freedom','Service tools'],
+        cardItems: [
+          ['Players, zombies, and vehicles','Skeleton, head dot, and snaplines','Full, corner, and filled boxes','Distance, team, and object type'],
+          ['Health bar and numeric health','Text background and nearest target','Off-screen arrows','Team colors and ally filter'],
+          ['Adjustable ESP range','2D radar and enemy warning','True sky color','Separate horizon and time of day'],
+          ['No Recoil, No Spread, No Camera Shake','Rapid Fire and extended magazine','Increased damage','Reset weapon modifications'],
+          ['Rocket Power','Safe Muzzle and Flat Trajectory','Safe Rapid RPG','Rocket Storm x3'],
+          ['Fast module activation','Restore default parameters','Safely disable features','Ready-made default values'],
+          ['Right-click activation','Targets: players and zombies','Ignore allies','Range, smoothing, and radius'],
+          ['Targeting without camera movement','Works with selected target types','Distance limit','Compatible with FOV settings'],
+          ['FOV circle','Available target points','Adjustable smoothing','Quick parameter changes'],
+          ['Stable Sprint Boost and Auto-Sprint','Local speed up to 5000','Bunnyhop and Jump Boost','Additional jumps'],
+          ['Freecam','Allow Weapons','Spawn Anywhere','Infinite Ammo and Safe Unload'],
+          ['F6 — Ultra dump','F7 — Mega dump, F8 — RPG dump','F9 — Quick dump, F10 — menu','END — unload client']
+        ],
+        statuses: ['Ready','Waiting','Important action'],
+        priceHead: ['Purchase','One purchase. Keep the .exe forever.','After payment, you receive a ready-to-use Brick Rigs .exe file and a launch guide.'],
+        priceCard: ['Full version','Lifetime access','/ one-time','A ready-to-use Brick Rigs .exe client with all features and a launch guide.','Buy lifetime on FunPay'],
+        faqHead: 'Frequently asked questions',
+        faqQ: ['What do I receive after purchase?','Which key opens the menu?','What should I do after a Brick Rigs update?','Can I get a refund?','Is there a guarantee against bans?'],
+        faqA: [
+          'After purchase, you will receive the ready-to-use .exe file and instructions. Download the file and launch it by following the guide.',
+          'By default, the interface opens with F10. Service hotkeys are listed in the instructions for the specific version.',
+          'Do not launch an old build until compatibility is confirmed. Use only the current version specified by the seller.',
+          'Refund terms depend on the marketplace rules and whether the digital product has been delivered. Exact terms are listed on the FunPay product page.',
+          'No. Third-party software may violate game rules and can result in account or server-access restrictions.'
+        ],
+        disclaimerTitle: 'Important notice',
+        disclaimerText: 'WATAFA*DLC is not an official product of Brick Rigs, Fluppisoft, the game publishers, or Steam. All trademarks belong to their respective owners. This website does not claim any affiliation, partnership, or endorsement from the Brick Rigs developers. Using third-party software may violate game rules and is done at the user’s own risk.',
+        footer: ['© 2026 WATAFA*DLC. All rights reserved.','Unofficial Brick Rigs project']
+      }
+    };
+
+    let currentLang = localStorage.getItem('watafaLang') || 'ru';
+
+    function setTexts(selector, values) {
+      document.querySelectorAll(selector).forEach((el, index) => {
+        if (values[index] !== undefined) el.textContent = values[index];
+      });
+    }
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      currentLang = lang;
+      localStorage.setItem('watafaLang', lang);
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', t.description);
+
+      setTexts('.nav-links a', t.nav);
+      document.querySelector('.nav-buy').textContent = t.buyForever;
+      document.querySelector('.eyebrow').lastChild.textContent = ' ' + t.eyebrow;
+      document.querySelector('.hero p').textContent = t.heroText;
+      setTexts('.hero-actions .button', t.heroButtons);
+      setTexts('.mini-stats div', t.stats.map((text, i) => `${['1','F10','.EXE'][i]}\n${text}`));
+      document.querySelectorAll('.mini-stats div').forEach((el, i) => {
+        el.innerHTML = `<b>${['1','F10','.EXE'][i]}</b>${t.stats[i]}`;
+      });
+
+      const featureHead = document.querySelector('#features .section-head');
+      featureHead.querySelector('.kicker').textContent = t.featuresHead[0];
+      featureHead.querySelector('h2').textContent = t.featuresHead[1];
+      featureHead.querySelector('p').textContent = t.featuresHead[2];
+      setTexts('.feature-card h3', t.cardTitles);
+      document.querySelectorAll('.feature-card').forEach((card, cardIndex) => {
+        setTexts.call(null, `#${card.closest('.feature-panel').id} .feature-card:nth-of-type(${[...card.parentElement.children].indexOf(card)+1}) li`, t.cardItems[cardIndex]);
+      });
+      setTexts('.status-pill', t.statuses);
+      document.querySelectorAll('.status-pill').forEach((el, i) => {
+        const color = ['var(--green)','var(--yellow)','var(--red)'][i];
+        el.innerHTML = `<i style="background:${color}"></i> ${t.statuses[i]}`;
+      });
+
+      const priceHead = document.querySelector('#prices .section-head');
+      priceHead.querySelector('.kicker').textContent = t.priceHead[0];
+      priceHead.querySelector('h2').textContent = t.priceHead[1];
+      priceHead.querySelector('p').textContent = t.priceHead[2];
+      const priceCard = document.querySelector('.price-card');
+      priceCard.querySelector('.price-badge').textContent = t.priceCard[0];
+      priceCard.querySelector('h3').textContent = t.priceCard[1];
+      priceCard.querySelector('.price small').textContent = t.priceCard[2];
+      priceCard.querySelector('p').textContent = t.priceCard[3];
+      priceCard.querySelector('.button').textContent = t.priceCard[4];
+
+      document.querySelector('#faq .section-head h2').textContent = t.faqHead;
+      setTexts('.faq-list summary', t.faqQ);
+      setTexts('.faq-list details p', t.faqA);
+      document.querySelector('.disclaimer h3').textContent = t.disclaimerTitle;
+      document.querySelector('.disclaimer p').textContent = t.disclaimerText;
+      setTexts('.footer-row span', t.footer);
+      document.getElementById('langSwitch').textContent = lang === 'ru' ? 'RU / EN' : 'EN / RU';
+    }
+
+    document.getElementById('langSwitch')?.addEventListener('click', () => {
+      applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+    });
+
+    applyLanguage(currentLang);
+
+  </script>
+</body>
+</html>
